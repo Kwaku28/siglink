@@ -1,0 +1,239 @@
+{
+  "version": "pilot-v1.1",
+  "environment": "demo-test-only",
+  "currency": "GHS",
+  "minorUnitsPerGhs": 100,
+  "bytesPerGb": 1000000000,
+  "bytesPerMb": 1000000,
+  "cycleDays": 30,
+  "demoAddedFeeMinor": 0,
+  "recommendedPlanId": "everyday",
+  "maxScheduledCycles": 1,
+  "plans": [
+    {
+      "id": "lite",
+      "name": "Lite",
+      "priceMinor": 3900,
+      "dataBytes": 20000000000,
+      "downloadMbps": 5,
+      "uploadMbps": 2,
+      "registeredDevices": 2,
+      "simultaneousDevices": 2
+    },
+    {
+      "id": "everyday",
+      "name": "Everyday",
+      "priceMinor": 6900,
+      "dataBytes": 50000000000,
+      "downloadMbps": 10,
+      "uploadMbps": 5,
+      "registeredDevices": 2,
+      "simultaneousDevices": 2
+    },
+    {
+      "id": "plus",
+      "name": "Plus",
+      "priceMinor": 9900,
+      "dataBytes": 100000000000,
+      "downloadMbps": 20,
+      "uploadMbps": 10,
+      "registeredDevices": 3,
+      "simultaneousDevices": 3
+    }
+  ],
+  "addOns": [
+    {
+      "id": "data_2",
+      "kind": "data",
+      "priceMinor": 500,
+      "dataBytes": 2000000000,
+      "eligiblePlanIds": [
+        "lite",
+        "everyday",
+        "plus"
+      ],
+      "validity": "cycle_end",
+      "rolloverEligible": true
+    },
+    {
+      "id": "data_5",
+      "kind": "data",
+      "priceMinor": 1000,
+      "dataBytes": 5000000000,
+      "eligiblePlanIds": [
+        "lite",
+        "everyday",
+        "plus"
+      ],
+      "validity": "cycle_end",
+      "rolloverEligible": true
+    },
+    {
+      "id": "data_10",
+      "kind": "data",
+      "priceMinor": 2000,
+      "dataBytes": 10000000000,
+      "eligiblePlanIds": [
+        "lite",
+        "everyday",
+        "plus"
+      ],
+      "validity": "cycle_end",
+      "rolloverEligible": true
+    },
+    {
+      "id": "speed_2h",
+      "kind": "speed",
+      "priceMinor": 500,
+      "dataBytes": 0,
+      "durationSeconds": 7200,
+      "downloadMbps": 20,
+      "uploadMbps": 10,
+      "eligiblePlanIds": [
+        "lite",
+        "everyday"
+      ],
+      "requiresRemainingData": true,
+      "maxActive": 1,
+      "validity": "earlier_of_duration_or_cycle_end",
+      "rolloverEligible": false
+    }
+  ],
+  "rollover": {
+    "maxBytes": 10000000000,
+    "maxCarryCycles": 1,
+    "requiresConfirmedOnTimeRenewal": true,
+    "eligibleBalanceTypes": [
+      "purchased_topup"
+    ],
+    "consumptionOrder": "earliest_expiry_first",
+    "tieBreak": [
+      "rollover",
+      "reward",
+      "base",
+      "purchased_topup"
+    ]
+  },
+  "trial": {
+    "priceMinor": 0,
+    "durationHours": 72,
+    "dataBytes": 3000000000,
+    "downloadMbps": 5,
+    "uploadMbps": 2,
+    "registeredDevices": 2,
+    "simultaneousDevices": 2,
+    "maxClaims": 1
+  },
+  "beta": {
+    "priceMinor": 0,
+    "durationDays": 7,
+    "dataBytes": 10000000000,
+    "downloadMbps": 10,
+    "uploadMbps": 5,
+    "registeredDevices": 2,
+    "simultaneousDevices": 2,
+    "cohortMin": 20,
+    "cohortMax": 50,
+    "allowlistRequired": true,
+    "excludesLaunchTrial": true
+  },
+  "foundingOffer": {
+    "planId": "everyday",
+    "priceMinor": 5900,
+    "eligiblePaidCycles": 2,
+    "eligibilityRequired": true
+  },
+  "rewards": {
+    "referralBytesPerParty": 2000000000,
+    "referralQualificationDays": 7,
+    "maxQualifiedReferrals": 5,
+    "referralWindowDays": 30,
+    "attributionExpiryDays": 30,
+    "maxAttributionsPerNewAccount": 1,
+    "loyaltyConsecutiveCycles": 3,
+    "loyaltyBytes": 3000000000,
+    "claimExpiryDays": 30,
+    "redeemedMaxDays": 30,
+    "rolloverEligible": false
+  },
+  "devices": {
+    "maxReplacementEvents": 2,
+    "replacementWindowDays": 30,
+    "pairingCodeDigits": 6,
+    "pairingExpirySeconds": 300,
+    "pairingMaxFailedAttempts": 5
+  },
+  "auth": {
+    "otpDigits": 6,
+    "otpExpirySeconds": 300,
+    "resendCooldownSeconds": 60,
+    "maxVerificationAttempts": 5,
+    "maxSendsPerHour": 5,
+    "syntheticOtp": "123456"
+  },
+  "checkout": {
+    "quoteExpirySeconds": 600,
+    "approvalWindowSeconds": 300,
+    "pollIntervalSeconds": 5,
+    "foregroundPollMaxSeconds": 60
+  },
+  "connectivity": {
+    "attemptTimeoutSeconds": 30,
+    "authorizationTokenExpirySeconds": 600,
+    "foregroundStatusIntervalSeconds": 15,
+    "verificationStaleSeconds": 60
+  },
+  "usage": {
+    "foregroundRefreshIntervalSeconds": 60,
+    "staleSeconds": 300,
+    "previousCycles": 3,
+    "sessionHistoryDays": 90,
+    "pageSize": 20,
+    "baseUsageWarningPercent": [
+      50,
+      80,
+      100
+    ],
+    "paidExpiryReminderDays": [
+      7,
+      3,
+      1
+    ],
+    "trialExpiryReminderHours": [
+      24
+    ]
+  },
+  "diagnostics": {
+    "maxBytes": 10000000,
+    "maxDurationSeconds": 15,
+    "latencyGoodMaxMs": 80,
+    "latencyFairMaxMs": 150
+  },
+  "support": {
+    "timezone": "Africa/Accra",
+    "staffedStart": "08:00",
+    "staffedEnd": "20:00",
+    "staffedDaysPerWeek": 7,
+    "initialResponseTargetStaffedHours": 4,
+    "descriptionMinChars": 10,
+    "descriptionMaxChars": 1000,
+    "maxAttachments": 3,
+    "maxBytesPerAttachment": 5000000
+  },
+  "client": {
+    "readTimeoutSeconds": 15,
+    "maxSafeReadRetries": 2,
+    "retryBackoffSeconds": [
+      1,
+      2
+    ],
+    "pageSize": 20
+  },
+  "demo": {
+    "siteCount": 3,
+    "everydayUsedBytes": 25500000000,
+    "everydayRemainingBytes": 24500000000,
+    "daysRemaining": 12,
+    "registeredDevices": 1
+  }
+}
