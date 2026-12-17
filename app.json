@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "siglink",
+    "name": "Zetalink",
     "slug": "siglink",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -25,6 +25,7 @@
     },
     "plugins": [
       "expo-router",
+      "expo-secure-store",
       [
         "expo-splash-screen",
         {
